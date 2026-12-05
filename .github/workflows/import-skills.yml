@@ -1,0 +1,30 @@
+
+name: Import GameDev Skills
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          unzip -q gamedev-skills-repo-ready.zip -d /tmp/import
+          rsync -a /tmp/import/awesome-gamedev-agent-skills-main/ ./ \
+            --exclude='.git/' \
+            --exclude='.github/workflows/import-skills.yml'
+          rm gamedev-skills-repo-ready.zip
+
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import GameDev skills"
+          git push
