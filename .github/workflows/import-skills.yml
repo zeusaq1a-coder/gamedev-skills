@@ -18,7 +18,7 @@ jobs:
           unzip -q gamedev-skills-repo-ready.zip -d /tmp/import
           rsync -a /tmp/import/awesome-gamedev-agent-skills-main/ ./ \
             --exclude='.git/' \
-            --exclude='.github/workflows/import-skills.yml'
+            --exclude='.github/'
           rm gamedev-skills-repo-ready.zip
 
       - name: Commit files
